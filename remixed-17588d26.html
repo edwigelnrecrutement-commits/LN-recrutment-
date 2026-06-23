@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation Intensive — LN Recrutement</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --coral: #E8735A;
+    --dark: #1a1a2e;
+    --light: #f9f6f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+  }
+
+  /* BANNER */
+  .banner {
+    background: linear-gradient(90deg, var(--gold), var(--coral));
+    color: white;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #2d1b4e 100%);
+    color: white;
+    padding: 80px 24px 60px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    max-width: 560px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--coral));
+    color: white;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+  }
+
+  /* SECTION GÉNÉRIQUE */
+  .section { padding: 64px 24px; max-width: 860px; margin: 0 auto; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--dark);
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 48px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* OFFRES */
+  .offers {
+    background: white;
+    padding: 64px 24px;
+  }
+
+  .offers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  @media(max-width: 560px) { .offers-grid { grid-template-columns: 1fr; } }
+
+  .offer-card {
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: center;
+    border: 2px solid #eee;
+    position: relative;
+    background: var(--light);
+  }
+
+  .offer-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
+    color: white;
+  }
+
+  .offer-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--gold), var(--coral));
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .offer-target {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .offer-card.featured .offer-target { color: var(--gold); }
+
+  .offer-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+    margin: 8px 0 4px;
+  }
+
+  .offer-card.featured .offer-price { color: white; }
+
+  .offer-per {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 16px;
+  }
+
+  .offer-card.featured .offer-per { color: rgba(255,255,255,0.6); }
+
+  .offer-places {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* PROGRAMME */
+  .programme { background: var(--light); }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .module-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 24px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .module-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .module-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; color: var(--dark); }
+  .module-desc { font-size: 0.88rem; color: #666; line-height: 1.6; }
+
+  /* ENTONNOIR */
+  .funnel { background: white; }
+
+  .funnel-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--light);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+
+  .funnel-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--coral));
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .funnel-text strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  .funnel-text span { font-size: 0.85rem; color: #666; }
+
+  /* OFFRE EXCLUSIVE */
+  .exclusive {
+    background: linear-gradient(135deg, var(--dark), #2d1b4e);
+    color: white;
+    text-align: center;
+    padding: 64px 24px;
+  }
+
+  .exclusive h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    margin-bottom: 16px;
+  }
+
+  .exclusive h2 span { color: var(--gold); }
+
+  .exclusive p {
+    opacity: 0.85;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  .exclusive-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--coral));
+    color: white;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 0.8rem;
+  }
+
+  footer span { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  🎁 Offre exclusive — 1h de coaching individuel OFFERT pour les 5 premiers inscrits
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Formation intensive — 1 journée</div>
+  <h1>Décrochez votre emploi<br><span>dès demain.</span></h1>
+  <p>Une journée complète et intensive pour transformer votre recherche d'emploi : posture, CV, LinkedIn, appels et stratégie personnalisée. Tout en un seul jour.</p>
+  <a href="tel:0487379409" class="hero-cta">📞 Réserver ma place — 0487/37.94.09</a>
+</div>
+
+<!-- OFFRES -->
+<div class="offers">
+  <div class="section-title" style="text-align:center; font-family:'Playfair Display',serif; font-size:1.9rem; margin-bottom:12px;">Deux formules, un seul objectif</div>
+  <div class="section-subtitle" style="text-align:center; color:#666; margin-bottom:48px; font-size:0.95rem;">Trouver votre emploi, rapidement et avec confiance.</div>
+  <div class="offers-grid">
+    <div class="offer-card featured">
+      <div class="offer-badge">⭐ Demandeurs d'emploi</div>
+      <div class="offer-target">Professionnels</div>
+      <div class="offer-price">400€</div>
+      <div class="offer-per">par personne · 1 journée</div>
+      <div class="offer-places">⚠️ Places limitées</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">🎓 Tarif étudiant</div>
+      <div class="offer-target">Étudiants</div>
+      <div class="offer-price">150€</div>
+      <div class="offer-per">par personne · 1 journée</div>
+      <div class="offer-places">⚠️ Places limitées</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMME -->
+<div class="programme">
+  <div class="section">
+    <div class="section-title">Au programme de votre journée</div>
+    <div class="section-subtitle">Une journée structurée pour balayer tous les essentiels de votre recherche d'emploi.</div>
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-icon">🧍</div>
+        <div class="module-title">Posture & Confiance</div>
+        <div class="module-desc">Travaillez votre langage corporel et votre présence, en présentiel comme en visio.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">📄</div>
+        <div class="module-title">CV Percutant</div>
+        <div class="module-desc">Repartez avec un CV optimisé qui attire l'œil des recruteurs dès les premières secondes.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">💼</div>
+        <div class="module-title">LinkedIn Optimisé</div>
+        <div class="module-desc">Construisez un profil qui vous rend visible et attractif auprès des entreprises.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">📞</div>
+        <div class="module-title">Maîtriser les Appels</div>
+        <div class="module-desc">Apprenez à contacter les recruteurs avec assurance et décrocher des entretiens.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🎯</div>
+        <div class="module-title">Stratégie Personnalisée</div>
+        <div class="module-desc">Repartez avec un plan d'action concret adapté à votre profil et vos objectifs.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">✉️</div>
+        <div class="module-title">Lettre de Motivation</div>
+        <div class="module-desc">Rédigez une lettre percutante et personnalisée qui donne envie de vous rencontrer.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🔍</div>
+        <div class="module-title">Focus sur mesure</div>
+        <div class="module-desc">Un temps dédié pour approfondir le sujet qui vous tient le plus à cœur.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENTONNOIR -->
+<div class="funnel">
+  <div class="section">
+    <div class="section-title">Et après la formation ?</div>
+    <div class="section-subtitle">La journée intensive est votre point de départ. Si vous souhaitez aller plus loin sur un aspect précis, LN Recrutement vous propose des pôles spécialisés.</div>
+    <div class="funnel-steps">
+      <div class="funnel-step">
+        <div class="funnel-num">1</div>
+        <div class="funnel-text">
+          <strong>Journée intensive</strong>
+          <span>Tous les essentiels en un seul jour</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">2</div>
+        <div class="funnel-text">
+          <strong>Pôle Développement d'Image</strong>
+          <span>Tenue professionnelle & posture avec un kiné</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">3</div>
+        <div class="funnel-text">
+          <strong>Pôle Sales</strong>
+          <span>Apprenez à vous vendre en entretien et par téléphone</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">4</div>
+        <div class="funnel-text">
+          <strong>Coaching individuel</strong>
+          <span>Un accompagnement sur mesure pour atteindre votre objectif</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFRE EXCLUSIVE -->
+<div class="exclusive">
+  <h2>Offre exclusive<br><span>5 premières inscriptions</span></h2>
+  <p>Les 5 premiers inscrits bénéficient d'une heure de coaching individuel offerte — simulation complète et debriefing personnalisé pour arriver le jour J avec une confiance totale.</p>
+  <a href="tel:0487379409" class="exclusive-cta">📞 Je réserve ma place — 0487/37.94.09</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>LN Recrutement</span> · Gosselies, Hainaut · edwige@lnrecrutement.com
+</footer>
+
+</body>
+</html>
